@@ -25,6 +25,8 @@ def validate(line: str) -> None:
 
 
 def main(argv):
+    if "\n" in LINE or "\r" in LINE:
+        raise ValueError("line must be a single line (no newline characters)")
     validate(LINE)
     out_path = argv[1] if len(argv) > 1 else "/output/entry.txt"
     parent = os.path.dirname(os.path.abspath(out_path))
@@ -34,7 +36,7 @@ def main(argv):
         f.write(data)
     with open(out_path, "rb") as f:
         written = f.read()
-    if written != data:
+    if written != data or len(written) != len(data):
         raise RuntimeError("read-back verification failed: written bytes differ from the line")
     return 0
 
